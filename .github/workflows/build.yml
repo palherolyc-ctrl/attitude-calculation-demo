@@ -1,0 +1,41 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install pyinstaller numpy bleak PyQt5 pyqtgraph PyOpenGL
+      - name: Build
+        run: pyinstaller --onefile --windowed --name "AttitudeDemo" main_app.py
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AttitudeDemo-windows
+          path: dist/AttitudeDemo.exe
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install pyinstaller numpy bleak PyQt5 pyqtgraph PyOpenGL
+      - name: Build
+        run: pyinstaller --onefile --windowed --name "AttitudeDemo" main_app.py
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AttitudeDemo-macos
+          path: dist/AttitudeDemo
